@@ -1,11 +1,11 @@
 # LoopLens — UI & UX Rules
 
-Derived from `ui-ux-pro-max` and WCAG 2.2 AA guidelines.
+Derived from `ui-ux-pro-max`, `context/design-system.md` (Neo-Brutalism), and WCAG 2.2 AA guidelines.
 
 ## Core Principles
 
-1. **Token Discipline:** Every color, font, radius, and spacing value must reference semantic tokens from `src/styles/tokens.css` / `globals.css`. Zero hardcoded hex codes in TSX/TS files.
-2. **Information Clarity:** Debugging interfaces are information-dense. Avoid decorative gradients, illustrations, or unnecessary animations that compete with trace data.
+1. **Token Discipline:** Every color, font, radius, shadow, and spacing value must reference semantic tokens from `src/styles/tokens.css` / `globals.css`. Zero hardcoded hex codes in TSX/TS files.
+2. **Neo-Brutalist Clarity:** Use thick `2px` black borders (`border-2 border-border`), sharp `2px–4px` corners, and hard unblurred offset shadows (`shadow-brutal`, `shadow-brutal-sm`). Avoid blurred drop-shadows, gradients, and glassmorphism.
 3. **Never Rely on Color Alone:** Every status (`success`, `error`, `warning`, `pending`, `unknown`) must pair color with an explicit SVG icon (Lucide) and a text label/badge.
 4. **No Emojis as UI Icons:** Use crisp SVG icons (`lucide-react`) with `aria-hidden="true"` when decorative, or `aria-label` when standalone.
 5. **Accessibility (WCAG 2.2 AA):**

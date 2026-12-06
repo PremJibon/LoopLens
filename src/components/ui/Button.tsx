@@ -15,13 +15,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-on-accent font-medium hover:opacity-90 active:opacity-85 border border-transparent',
+    'bg-accent text-on-accent font-bold border-2 border-border shadow-[var(--shadow-brutal-sm)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none',
   secondary:
-    'bg-secondary text-on-secondary font-medium hover:bg-primary active:opacity-90 border border-border',
+    'bg-secondary text-on-secondary font-bold border-2 border-border shadow-[var(--shadow-brutal-sm)] hover:bg-primary hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none',
   ghost:
-    'bg-transparent text-foreground font-medium hover:bg-muted active:bg-secondary/60 border border-transparent',
+    'bg-transparent text-foreground font-bold border-2 border-transparent hover:border-border hover:bg-muted active:bg-primary',
   destructive:
-    'bg-destructive text-on-destructive font-medium hover:opacity-90 active:opacity-85 border border-transparent',
+    'bg-destructive text-on-destructive font-bold border-2 border-border shadow-[var(--shadow-brutal-sm)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

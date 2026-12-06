@@ -8,10 +8,10 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const VARIANT_CLASSES: Record<CardVariant, string> = {
-  default: 'bg-card text-card-foreground border border-border rounded-lg',
-  elevated: 'bg-primary text-on-primary border border-border rounded-lg shadow-sm',
+  default: 'bg-card text-card-foreground border-2 border-border rounded-md shadow-[var(--shadow-brutal)]',
+  elevated: 'bg-primary text-on-primary border-2 border-border rounded-md shadow-[var(--shadow-brutal-lg)]',
   interactive:
-    'bg-card text-card-foreground border border-border rounded-lg transition-colors duration-150 ease-out hover:border-muted-foreground/80',
+    'bg-card text-card-foreground border-2 border-border rounded-md shadow-[var(--shadow-brutal)] transition-transform duration-100 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5',
 };
 
 /**
@@ -32,7 +32,7 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-col gap-1 px-4 py-3 sm:px-5 sm:py-4 border-b border-border/60', className)}
+      className={cn('flex flex-col gap-1 px-4 py-3 sm:px-5 sm:py-4 border-b-2 border-border', className)}
       {...props}
     >
       {children}

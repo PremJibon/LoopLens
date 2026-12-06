@@ -85,8 +85,8 @@ export function Tabs({
       className={cn(
         'flex items-center max-w-full',
         variant === 'underline'
-          ? 'gap-1 overflow-x-auto border-b border-border'
-          : 'flex-wrap gap-1.5 rounded-lg bg-muted p-1 border border-border',
+          ? 'gap-1 overflow-x-auto border-b-2 border-border'
+          : 'flex-wrap gap-1.5 rounded-md bg-muted p-1.5 border-2 border-border shadow-[var(--shadow-brutal-sm)]',
         className
       )}
     >
@@ -123,11 +123,11 @@ export function Tabs({
                 (isActive
                   ? 'border-accent text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'),
-              variant === 'pill' && 'rounded-md border',
+              variant === 'pill' && 'rounded-sm border-2 font-bold',
               variant === 'pill' &&
                 (isActive
-                  ? 'bg-secondary text-on-secondary border-accent/50 shadow-xs'
-                  : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-card/60')
+                  ? 'bg-primary text-on-primary border-border shadow-[var(--shadow-brutal-sm)]'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-card')
             )}
           >
             {item.icon ? (

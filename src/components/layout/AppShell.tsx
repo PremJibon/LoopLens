@@ -29,24 +29,24 @@ export function AppShell({
         Skip to workspace
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-border bg-primary">
+      <header className="sticky top-0 z-30 border-b-2 border-border bg-primary">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-6 lg:px-8">
           {/* Brand & Tagline */}
           <div className="flex items-center gap-3 min-w-0">
             <div
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-card text-accent"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 border-border bg-card text-foreground shadow-[var(--shadow-brutal-sm)]"
               aria-hidden="true"
             >
               <ScanSearch className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-base sm:text-lg font-semibold tracking-tight text-on-primary truncate">
+                <span className="text-base sm:text-lg font-extrabold tracking-tight uppercase text-on-primary truncate">
                   LoopLens
                 </span>
                 {statusBadge}
               </div>
-              <p className="hidden sm:block text-xs text-muted-foreground truncate">
+              <p className="hidden sm:block text-xs font-medium text-on-primary/80 truncate">
                 Find out where your AI agent went wrong
               </p>
             </div>

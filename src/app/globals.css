@@ -27,13 +27,17 @@
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
 
-  --font-sans: var(--font-ibm-plex-sans), var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-brutal-sm: var(--shadow-brutal-sm);
+  --shadow-brutal: var(--shadow-brutal);
+  --shadow-brutal-lg: var(--shadow-brutal-lg);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
@@ -49,15 +53,25 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-ring);
+    outline: 3px solid var(--color-ring);
     outline-offset: 2px;
   }
 }
 
 .glass-surface {
   background-color: var(--surface-glass-bg);
-  backdrop-filter: var(--surface-glass-blur);
-  -webkit-backdrop-filter: var(--surface-glass-blur);
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.brutal-card {
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-brutal);
+}
+
+.brutal-btn {
+  border: 2px solid var(--color-border);
+  box-shadow: var(--shadow-brutal-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {

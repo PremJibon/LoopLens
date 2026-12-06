@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Local-first AI agent execution trace analyzer and debugging platform.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0F172A",
-    theme_color: "#0F172A",
+    background_color: "#FFFDF7",
+    theme_color: "#FFDE00",
     icons: [
       {
         src: "/icon.svg",

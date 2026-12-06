@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -59,9 +52,9 @@ const softwareApplicationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${ibmPlexSans.variable} ${jetbrainsMono.variable} ${ibmPlexSans.className} min-h-full flex flex-col font-sans antialiased`}
+        className={`${jetbrainsMono.variable} min-h-full flex flex-col font-sans antialiased`}
       >
         <script type="application/ld+json">
           {JSON.stringify(softwareApplicationJsonLd).replace(/</g, "\\u003c")}

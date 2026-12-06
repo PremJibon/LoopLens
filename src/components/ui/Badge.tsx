@@ -10,11 +10,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  success: 'bg-accent/15 text-accent border-accent/40',
-  error: 'bg-destructive/15 text-destructive border-destructive/40',
-  warning: 'bg-warning/15 text-warning border-warning/40',
-  info: 'bg-info/15 text-info border-info/40',
-  neutral: 'bg-muted text-muted-foreground border-border',
+  success: 'bg-accent text-on-accent border-border',
+  error: 'bg-destructive text-on-destructive border-border',
+  warning: 'bg-warning text-on-warning border-border',
+  info: 'bg-info text-on-info border-border',
+  neutral: 'bg-muted text-foreground border-border',
 };
 
 /**
@@ -32,7 +32,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-xs font-medium leading-tight whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-sm border-2 px-2 py-0.5 text-xs font-bold leading-tight whitespace-nowrap shadow-[var(--shadow-brutal-sm)]',
         VARIANT_CLASSES[variant],
         className
       )}
