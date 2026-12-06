@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -14,16 +15,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   display: "swap",
 });
-
-function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return "http://localhost:3000";
-  try {
-    return new URL(raw).origin;
-  } catch {
-    return "http://localhost:3000";
-  }
-}
 
 const siteUrl = getSiteUrl();
 const defaultTitle = "LoopLens — Find Out Where Your AI Agent Went Wrong";

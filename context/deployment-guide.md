@@ -1,4 +1,4 @@
-# LoopLens — Deployment Guide
+# LoopLens — Deployment Guide (Vercel)
 
 ## Runtime Model
 
@@ -11,17 +11,26 @@ npm install
 npm run dev
 ```
 
-## Production Build Verification
+## Production Build & Verification
 
 ```bash
 npx tsc --noEmit
 npm run lint
+npx vitest run
 npm run build
-npm run start
+npx playwright test
 ```
 
-## Recommended Deployment (Vercel or Static/Node Host)
+## Deploying to Vercel
 
-- **Vercel (Zero-Config):** Supports Next.js `16.5.0` App Router, `opengraph-image.tsx` (`next/og`), `sitemap.ts`, `robots.ts`, and `manifest.ts` out of the box.
-- **Environment Variables:** Only optional `NEXT_PUBLIC_SITE_URL` for canonical URLs and Open Graph metadata (defaults to `http://localhost:3000` locally). No secrets required.
-- **Platform Limitations:** Because all trace analysis runs in the browser, large traces (>10 MB) are constrained by the user's browser tab memory, not serverless function timeouts.
+1. Push the repository to GitHub (`https://github.com/PremJibon/LoopLens`).
+2. Import the repository in **Vercel** (Framework Preset: **Next.js** — auto-detected).
+3. **Environment Variables (Optional):**
+   - `NEXT_PUBLIC_SITE_URL`: Set to your custom production domain (e.g., `https://looplens.vercel.app`).
+   - If omitted, `src/lib/site-url.ts` automatically falls back to Vercel's built-in `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` (and `http://localhost:3000` locally).
+4. **Included Vercel Optimizations:**
+   - `poweredByHeader: false` and strict HTTP security headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`.
+   - Static prerendering for `/`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon.svg`, `/opengraph-image`, and `/twitter-image`.
+   - `IBM Plex Sans` and `JetBrains Mono` self-hosted at build time via `next/font/google`.
+5. **Platform Limitations:**
+   - All trace parsing and analysis run client-side in the browser; large traces (capped at `10 MB` / `50,000` events) are bounded by browser tab memory rather than Vercel serverless function limits.
