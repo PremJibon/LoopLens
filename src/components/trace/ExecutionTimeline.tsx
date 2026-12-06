@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useId, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Clock,
@@ -111,6 +111,14 @@ export function ExecutionTimeline({
     }
     return Math.min(focusedIndex, filteredEvents.length - 1);
   }, [filteredEvents, selectedEventId, focusedIndex]);
+
+  useEffect(() => {
+    if (!selectedEventId) return;
+    const row = rowRefs.current[activeFocusIndex];
+    if (row && typeof row.scrollIntoView === 'function') {
+      row.scrollIntoView({ block: 'nearest' });
+    }
+  }, [selectedEventId, activeFocusIndex]);
 
   const handleRowKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,

@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useCallback, useId, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
   BarChart3,
   Download,
   FileUp,
+  History,
   Repeat,
   ShieldCheck,
   Trash2,
@@ -17,10 +18,22 @@ import {
   Button,
   Card,
   CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
   Dialog,
   TabPanel,
   Tabs,
 } from '@/components/ui';
+import {
+  clearActiveTrace,
+  clearAllStoredTraces,
+  listRecentTraces,
+  loadActiveTrace,
+  loadTraceById,
+  saveActiveTrace,
+  type StoredTraceSummary,
+} from '@/lib/storage/traceStorage';
 import {
   analyzeTrace,
   calculateTraceMetrics,
@@ -102,6 +115,26 @@ export function LoopLensWorkspace() {
   const [exportOpen, setExportOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('timeline');
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false);
+  const [recentTraces, setRecentTraces] = useState<StoredTraceSummary[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const [saved, recent] = await Promise.all([
+        loadActiveTrace(),
+        listRecentTraces(),
+      ]);
+      if (cancelled) return;
+      setRecentTraces(recent);
+      if (saved) {
+        setTrace(saved);
+        setSelectedEventId(saved.events[0]?.id ?? null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const analysis = useMemo<TraceAnalysisResult | null>(() => {
     if (!trace) return null;
@@ -135,6 +168,10 @@ export function LoopLensWorkspace() {
     setExportOpen(false);
     setActiveTab('timeline');
     setMobileInspectorOpen(false);
+    void saveActiveTrace(nextTrace).then(async () => {
+      const recent = await listRecentTraces();
+      setRecentTraces(recent);
+    });
   };
 
   const handleSelectEventId = (eventId: string) => {
@@ -168,6 +205,22 @@ export function LoopLensWorkspace() {
     setSelectedEventId(null);
     setExportOpen(false);
     setMobileInspectorOpen(false);
+    void clearActiveTrace();
+  };
+
+  const handleLoadRecent = (id: string) => {
+    void loadTraceById(id).then((loaded) => {
+      if (loaded) {
+        setTrace(loaded);
+        setSelectedEventId(loaded.events[0]?.id ?? null);
+        setActiveTab('timeline');
+      }
+    });
+  };
+
+  const handleClearHistory = () => {
+    setRecentTraces([]);
+    void clearAllStoredTraces();
   };
 
   return (
@@ -228,6 +281,49 @@ export function LoopLensWorkspace() {
             </p>
           </div>
           <TraceImporter onImportSuccess={handleImportSuccess} />
+          {recentTraces.length > 0 ? (
+            <Card className="mt-6">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
+                <div>
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <History className="h-4 w-4 text-info" aria-hidden="true" />
+                    Recent Local Traces
+                  </CardTitle>
+                  <CardDescription>
+                    Saved locally in your browser&apos;s IndexedDB. Never uploaded.
+                  </CardDescription>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  leftIcon={<Trash2 className="h-3.5 w-3.5" />}
+                  onClick={handleClearHistory}
+                >
+                  Clear History
+                </Button>
+              </CardHeader>
+              <CardContent className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {recentTraces.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleLoadRecent(item.id)}
+                    className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/40 px-3 py-2.5 text-left transition-colors hover:border-accent/50 hover:bg-muted min-w-0 cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-foreground">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {item.totalEvents} events · {item.sourceFormat}
+                      </p>
+                    </div>
+                    <Badge variant="neutral">Resume</Badge>
+                  </button>
+                ))}
+              </CardContent>
+            </Card>
+          ) : null}
         </section>
       ) : (
         <div className="space-y-4 min-w-0">

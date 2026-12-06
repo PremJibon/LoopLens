@@ -83,10 +83,10 @@ export function Tabs({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        'flex items-center overflow-x-auto max-w-full',
+        'flex items-center max-w-full',
         variant === 'underline'
-          ? 'gap-1 border-b border-border'
-          : 'gap-1.5 rounded-lg bg-muted p-1 border border-border',
+          ? 'gap-1 overflow-x-auto border-b border-border'
+          : 'flex-wrap gap-1.5 rounded-lg bg-muted p-1 border border-border',
         className
       )}
     >
@@ -123,11 +123,11 @@ export function Tabs({
                 (isActive
                   ? 'border-accent text-foreground'
                   : 'border-transparent text-muted-foreground hover:text-foreground hover:border-border'),
-              variant === 'pill' && 'rounded-md',
+              variant === 'pill' && 'rounded-md border',
               variant === 'pill' &&
                 (isActive
-                  ? 'bg-secondary text-on-secondary shadow-xs'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-card/60')
+                  ? 'bg-secondary text-on-secondary border-accent/50 shadow-xs'
+                  : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-card/60')
             )}
           >
             {item.icon ? (
