@@ -9,6 +9,14 @@ test.describe('LoopLens Full QA Tester Suite', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'AI Agent Run Forensics' })).toBeVisible();
 
+    // Verify "How to Use" header button opens the User Manual dialog
+    await page.getByRole('button', { name: /How to Use/i }).click();
+    const guideDialog = page.getByRole('dialog', { name: /LoopLens User Manual/i });
+    await expect(guideDialog).toBeVisible();
+    await expect(guideDialog.getByText(/Step-by-Step Guide/i)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(guideDialog).toBeHidden();
+
     // Load Sample 1: infinite-tool-loop
     await page.getByRole('button', { name: /Load infinite-tool-loop/i }).click();
     await expect(page.getByText(/Recorded Events/i)).toBeVisible();

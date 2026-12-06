@@ -5,6 +5,7 @@ import {
   Activity,
   AlertTriangle,
   BarChart3,
+  BookOpen,
   Download,
   FileUp,
   History,
@@ -51,6 +52,7 @@ import { MetricsBento } from './MetricsBento';
 import { ReplayControls } from './ReplayControls';
 import { ToolCallInspector } from './ToolCallInspector';
 import { TraceImporter } from './TraceImporter';
+import { UserGuideDialog } from './UserGuideDialog';
 
 function buildDiagnosticBadges(
   analysis: TraceAnalysisResult | null,
@@ -113,6 +115,7 @@ export function LoopLensWorkspace() {
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('timeline');
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false);
   const [recentTraces, setRecentTraces] = useState<StoredTraceSummary[]>([]);
@@ -238,6 +241,14 @@ export function LoopLensWorkspace() {
       }
       headerActions={
         <>
+          <Button
+            variant="secondary"
+            size="sm"
+            leftIcon={<BookOpen className="h-4 w-4" />}
+            onClick={() => setGuideOpen(true)}
+          >
+            How to Use
+          </Button>
           <Button
             variant="primary"
             size="sm"
@@ -481,6 +492,12 @@ export function LoopLensWorkspace() {
           </TabPanel>
         </div>
       )}
+
+      {/* User Manual / How to Use Modal */}
+      <UserGuideDialog
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+      />
 
       {/* Import Modal (preserves active trace if invalid) */}
       <Dialog
