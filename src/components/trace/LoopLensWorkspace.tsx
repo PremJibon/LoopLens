@@ -140,7 +140,12 @@ export function LoopLensWorkspace() {
   const handleSelectEventId = (eventId: string) => {
     setSelectedEventId(eventId);
     setActiveTab('timeline');
-    setMobileInspectorOpen(true);
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 1023px)').matches
+    ) {
+      setMobileInspectorOpen(true);
+    }
   };
 
   const handleSelectEvent = (event: NormalizedEvent) => {
