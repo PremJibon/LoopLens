@@ -1,0 +1,63 @@
+/* LoopLens Design Tokens — Centralized CSS Custom Properties
+ * Derived from context/ui-tokens.md (OLED-friendly Dark Mode)
+ * Never hardcode hex values or raw Tailwind palette classes in components.
+ */
+
+:root {
+  /* Core Surface & Text Tokens */
+  --color-background: #0F172A;
+  --color-foreground: #F8FAFC;
+  --color-card: #1B2336;
+  --color-card-foreground: #F8FAFC;
+  --color-primary: #1E293B;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #334155;
+  --color-on-secondary: #FFFFFF;
+  --color-muted: #272F42;
+  --color-muted-foreground: #94A3B8;
+
+  /* Semantic Status & Action Tokens */
+  --color-accent: #22C55E;
+  --color-on-accent: #0F172A;
+  --color-warning: #F59E0B;
+  --color-on-warning: #0F172A;
+  --color-destructive: #EF4444;
+  --color-on-destructive: #000000;
+  --color-info: #38BDF8;
+  --color-on-info: #0F172A;
+
+  /* Borders & Focus */
+  --color-border: #475569;
+  --color-ring: #FFFFFF;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Floating Overlay / Glass Surface (Dialogs & Overlays only) */
+  --surface-glass-bg: rgba(27, 35, 54, 0.85);
+  --surface-glass-blur: blur(12px);
+  --surface-backdrop: rgba(15, 23, 42, 0.72);
+
+  /* Motion */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+  }
+}
