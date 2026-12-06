@@ -98,29 +98,66 @@ export function validateTracePayload(
   }
 
   if (typeof data === 'object' && data !== null) {
-    const result = RawTraceWrapperSchema.safeParse(data);
-    if (!result.success) {
+    const obj = data as Record<string, unknown>;
+    const candidateArray =
+      obj.events ?? obj.steps ?? obj.spans ?? obj.logs ?? obj.records;
+
+    if (candidateArray !== undefined) {
+      const normalizedWrapper = {
+        ...obj,
+        events: candidateArray,
+      };
+      const result = RawTraceWrapperSchema.safeParse(normalizedWrapper);
+      if (!result.success) {
+        return {
+          ok: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message:
+              'Trace object must contain a non-empty "events" array of valid event records.',
+            details: result.error.issues.map(
+              (issue) => `${issue.path.join('.') || 'root'}: ${issue.message}`
+            ),
+          },
+        };
+      }
+
+      const wrapper = result.data;
       return {
-        ok: false,
-        error: {
-          code: 'VALIDATION_ERROR',
-          message:
-            'Trace object must contain a non-empty "events" array of valid event records.',
-          details: result.error.issues.map(
-            (issue) => `${issue.path.join('.') || 'root'}: ${issue.message}`
-          ),
+        ok: true,
+        data: {
+          traceId: wrapper.id !== undefined ? String(wrapper.id) : undefined,
+          title: wrapper.title ?? wrapper.name,
+          agentName: wrapper.agentName ?? wrapper.agent_name,
+          events: wrapper.events,
         },
       };
     }
 
-    const wrapper = result.data;
+    // Support a single standalone event object if it identifies an event (type/kind/name/tool)
+    if (
+      typeof obj.type === 'string' ||
+      typeof obj.kind === 'string' ||
+      typeof obj.name === 'string' ||
+      typeof obj.tool === 'string'
+    ) {
+      const singleResult = RawTraceEventSchema.safeParse(obj);
+      if (singleResult.success) {
+        return {
+          ok: true,
+          data: {
+            events: [singleResult.data],
+          },
+        };
+      }
+    }
+
     return {
-      ok: true,
-      data: {
-        traceId: wrapper.id !== undefined ? String(wrapper.id) : undefined,
-        title: wrapper.title ?? wrapper.name,
-        agentName: wrapper.agentName ?? wrapper.agent_name,
-        events: wrapper.events,
+      ok: false,
+      error: {
+        code: 'VALIDATION_ERROR',
+        message:
+          'Trace object must contain a non-empty "events" (or steps/spans/logs) array of valid event records.',
       },
     };
   }

@@ -265,4 +265,49 @@ describe('Trace Import Pipeline (importTrace)', () => {
       }
     }
   });
+
+  it('supports alternative wrapper keys (steps/spans/logs) and standalone single-event objects', () => {
+    const stepsRes = importTrace(
+      JSON.stringify({
+        title: 'Steps Wrapper',
+        steps: [
+          { type: 'llm_call', name: 'gpt-4o', status: 'success' },
+          { type: 'tool_call', name: 'lookup', status: 'error', error: 'Timeout' },
+        ],
+      })
+    );
+    expect(stepsRes.ok).toBe(true);
+    if (stepsRes.ok) {
+      expect(stepsRes.data.events).toHaveLength(2);
+      expect(stepsRes.data.metadata.title).toBe('Steps Wrapper');
+    }
+
+    const singleRes = importTrace(
+      JSON.stringify({
+        type: 'tool_call',
+        name: 'get_weather',
+        status: 'error',
+        error: 'Rate limit exceeded',
+      })
+    );
+    expect(singleRes.ok).toBe(true);
+    if (singleRes.ok) {
+      expect(singleRes.data.events).toHaveLength(1);
+      expect(singleRes.data.events[0].name).toBe('get_weather');
+    }
+  });
+
+  it('imports a 1,000-event trace cleanly within limits', () => {
+    const events = Array.from({ length: 1000 }, (_, i) => ({
+      id: `evt-${i}`,
+      type: i % 2 === 0 ? 'tool_call' : 'tool_result',
+      name: 'batch_worker',
+      status: 'success',
+    }));
+    const res = importTrace(JSON.stringify({ events }));
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.data.metadata.totalEvents).toBe(1000);
+    }
+  });
 });

@@ -43,6 +43,8 @@ export interface ExecutionTimelineProps {
   className?: string;
 }
 
+const DEFAULT_VISIBLE_LIMIT = 200;
+
 function matchesSearch(event: NormalizedEvent, query: string): boolean {
   if (!query) return true;
   const q = query.toLowerCase();
@@ -73,6 +75,7 @@ export function ExecutionTimeline({
   const [statusFilter, setStatusFilter] = useState<'all' | EventStatus>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | EventType>('all');
   const [focusedIndex, setFocusedIndex] = useState<number>(0);
+  const [visibleLimit, setVisibleLimit] = useState<number>(DEFAULT_VISIBLE_LIMIT);
 
   const rowRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -111,6 +114,12 @@ export function ExecutionTimeline({
     }
     return Math.min(focusedIndex, filteredEvents.length - 1);
   }, [filteredEvents, selectedEventId, focusedIndex]);
+
+  const effectiveVisibleLimit = Math.max(visibleLimit, activeFocusIndex + 1);
+  const visibleEvents = useMemo(
+    () => filteredEvents.slice(0, effectiveVisibleLimit),
+    [filteredEvents, effectiveVisibleLimit]
+  );
 
   useEffect(() => {
     if (!selectedEventId) return;
@@ -269,7 +278,7 @@ export function ExecutionTimeline({
             aria-label="Execution timeline events"
             className="flex flex-col gap-2 min-w-0"
           >
-            {filteredEvents.map((event, idx) => {
+            {visibleEvents.map((event, idx) => {
               const isSelected = event.id === selectedEventId;
               const statusCfg = EVENT_STATUS_CONFIG[event.status];
               const typeCfg = EVENT_TYPE_CONFIG[event.type];
@@ -369,6 +378,33 @@ export function ExecutionTimeline({
                 </button>
               );
             })}
+            {filteredEvents.length > visibleEvents.length ? (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border-2 border-border bg-muted px-3 py-2 text-xs">
+                <span className="font-medium text-foreground">
+                  Showing {visibleEvents.length} of {filteredEvents.length} matching events
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() =>
+                      setVisibleLimit((prev) =>
+                        Math.max(prev, effectiveVisibleLimit) + DEFAULT_VISIBLE_LIMIT
+                      )
+                    }
+                  >
+                    Load {Math.min(DEFAULT_VISIBLE_LIMIT, filteredEvents.length - visibleEvents.length)} more
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setVisibleLimit(filteredEvents.length)}
+                  >
+                    Show all
+                  </Button>
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
       </CardContent>
